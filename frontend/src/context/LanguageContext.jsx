@@ -6,11 +6,14 @@ const LanguageContext = createContext();
 export const useLanguage = () => useContext(LanguageContext);
 
 export const LanguageProvider = ({ children }) => {
-  const [lang, setLang] = useState('en'); // 'en' or 'ar'
+  const [lang, setLang] = useState(() => {
+    return localStorage.getItem('portfolio_lang') || 'en';
+  });
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    localStorage.setItem('portfolio_lang', lang);
   }, [lang]);
 
   const toggleLanguage = () => {
