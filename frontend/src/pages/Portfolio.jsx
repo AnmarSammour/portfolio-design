@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import './Portfolio.css';
 
 const Portfolio = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [lightboxProject, setLightboxProject] = useState(null);
   const [activeCategory, setActiveCategory] = useState('all');
 

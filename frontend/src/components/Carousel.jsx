@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { useLanguage } from '../context/LanguageContext';
 import './Carousel.css';
 
 const Carousel = ({ images, height = '400px' }) => {
+  const { lang } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const nextSlide = () => {
@@ -26,7 +28,7 @@ const Carousel = ({ images, height = '400px' }) => {
     <div className="carousel" style={{ height }}>
       <div 
         className="carousel-inner" 
-        style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+        style={{ transform: `translateX(${(lang === 'ar' ? 1 : -1) * currentIndex * 100}%)` }}
       >
         {images.map((img, index) => (
           <div className="carousel-item" key={index}>
@@ -35,10 +37,10 @@ const Carousel = ({ images, height = '400px' }) => {
         ))}
       </div>
 
-      <button className="carousel-control prev" onClick={prevSlide}>
+      <button className="carousel-control prev" onClick={lang === 'ar' ? nextSlide : prevSlide}>
         <FiChevronLeft size={24} />
       </button>
-      <button className="carousel-control next" onClick={nextSlide}>
+      <button className="carousel-control next" onClick={lang === 'ar' ? prevSlide : nextSlide}>
         <FiChevronRight size={24} />
       </button>
 

@@ -48,20 +48,8 @@
     left: 10px;
 }
 
-html[dir="rtl"] .carousel-control.prev {
-    left: auto;
-    right: 10px;
-    transform: translateY(-50%) rotate(180deg);
-}
-
 .carousel-control.next {
     right: 10px;
-}
-
-html[dir="rtl"] .carousel-control.next {
-    right: auto;
-    left: 10px;
-    transform: translateY(-50%) rotate(180deg);
 }
 
 .carousel-indicators {
