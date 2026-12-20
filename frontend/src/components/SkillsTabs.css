@@ -1,0 +1,74 @@
+.compact-tabs-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.compact-tabs-header {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: var(--bg-color);
+    padding: 0.35rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.15rem;
+    width: 100%;
+}
+
+.compact-tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--secondary-text);
+    background: transparent;
+    transition: all 0.25s ease;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+}
+
+.compact-tab-btn:hover {
+    color: var(--accent-color);
+}
+
+.compact-tab-btn.active {
+    background: var(--accent-color);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(22, 30, 84, 0.18);
+}
+
+.compact-tabs-panel {
+    min-height: 110px;
+}
+
+.skills-chips-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skill-chip {
+    background: var(--bg-color);
+    color: var(--accent-color);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.skill-chip:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}
