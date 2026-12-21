@@ -18,17 +18,19 @@ const Carousel = ({ images, height = '400px' }) => {
   const goToSlide = (index) => {
     setCurrentIndex(index);
   };
-  
+
   // Helper to get image URL
   const getImageUrl = (img) => `http://localhost:5000/images/${img}`;
 
   if (!images || images.length === 0) return null;
 
+  const transformDirection = lang === 'ar' ? 1 : -1;
+
   return (
     <div className="carousel" style={{ height }}>
-      <div 
-        className="carousel-inner" 
-        style={{ transform: `translateX(${(lang === 'ar' ? 1 : -1) * currentIndex * 100}%)` }}
+      <div
+        className="carousel-inner"
+        style={{ transform: `translateX(${transformDirection * currentIndex * 100}%)` }}
       >
         {images.map((img, index) => (
           <div className="carousel-item" key={index}>
@@ -37,10 +39,10 @@ const Carousel = ({ images, height = '400px' }) => {
         ))}
       </div>
 
-      <button className="carousel-control prev" onClick={lang === 'ar' ? nextSlide : prevSlide}>
+      <button className="carousel-control prev" onClick={prevSlide}>
         <FiChevronLeft size={24} />
       </button>
-      <button className="carousel-control next" onClick={lang === 'ar' ? prevSlide : nextSlide}>
+      <button className="carousel-control next" onClick={nextSlide}>
         <FiChevronRight size={24} />
       </button>
 

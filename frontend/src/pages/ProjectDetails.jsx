@@ -31,6 +31,11 @@ const ProjectDetails = () => {
               ? project.category.map(cat => t(`portfolio.categories.${cat}`)).join(' / ') 
               : t(`portfolio.categories.${project.category}`)}
           </span>
+          {(Array.isArray(project.category) ? project.category.includes('ui') : project.category === 'ui') && project.subCategory && (
+            <span className="project-cat" style={{ marginInlineStart: '0.5rem' }}>
+              {t(`portfolio.subCategories.${project.subCategory}`)}
+            </span>
+          )}
         </div>
       </div>
 
@@ -44,7 +49,6 @@ const ProjectDetails = () => {
              <ul className="tools-list">
                {(Array.isArray(project.category) ? project.category.includes('ui') : project.category === 'ui') ? (
                  <>
-                   <li>Adobe Photoshop</li>
                    <li>Figma</li>
                  </>
                ) : (
@@ -56,6 +60,19 @@ const ProjectDetails = () => {
                )}
              </ul>
           </div>
+          {project.link && /^https?:\/\//i.test(project.link) && (
+            <div style={{ marginTop: '1.5rem' }}>
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flip-btn"
+                style={{ width: 'fit-content', textDecoration: 'none' }}
+              >
+                {t('projectDetails.openExternal')}
+              </a>
+            </div>
+          )}
         </div>
 
         <div className="project-visuals">

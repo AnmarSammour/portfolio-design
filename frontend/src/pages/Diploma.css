@@ -5,75 +5,98 @@
 
 .diploma-header {
     text-align: center;
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: 3rem;
 }
 
 .diploma-header h1 {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0;
 }
 
-.institution-name {
+.institution-badge {
+    display: inline-block;
+    padding: 0.35rem 1.1rem;
+    border-radius: 999px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
     color: var(--accent-color);
-    font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
 }
 
 .diploma-body {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-lg);
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.diploma-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-card,
+.learned-section,
+.diploma-gallery {
+    background: var(--card-bg);
+    padding: 1.75rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .diploma-desc {
     line-height: 1.8;
     margin-bottom: 1rem;
+    color: var(--text-color);
 }
 
-.diploma-support {
-    color: var(--secondary-text);
+.diploma-support-row {
+    display: flex;
+    flex-wrap: wrap;
 }
 
-.info-card {
-    background: #fff;
-    padding: var(--spacing-md);
+.diploma-support-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.95rem;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    margin-bottom: var(--spacing-md);
-}
-
-.check-list {
-    list-style: none;
-}
-
-.check-list li {
-    position: relative;
-    padding-left: 1.5rem;
-    margin-bottom: 0.5rem;
-}
-
-.check-list li::before {
-    content: "✔";
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
     color: var(--accent-color);
-    position: absolute;
-    left: 0;
-    top: 2px;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
-html[dir="rtl"] .check-list li {
-    padding-left: 0;
-    padding-right: 1.5rem;
+body[dir="rtl"] .diploma-support-badge,
+html[dir="rtl"] .diploma-support-badge {
+    border-left: 1px solid var(--border-color);
+    border-right: 3px solid var(--accent-color);
 }
 
-html[dir="rtl"] .check-list li::before {
-    left: auto;
-    right: 0;
+.learned-section h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.diploma-gallery-frame {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
 }
 
 .gallery-caption {
     text-align: center;
     margin-top: 1rem;
+    margin-bottom: 0;
     color: var(--secondary-text);
-    font-style: italic;
+    font-size: 0.92rem;
+    line-height: 1.6;
 }
 
 @media (max-width: 900px) {

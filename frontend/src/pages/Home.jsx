@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { projects } from '../data/projects';
+import SkillsTabs from '../components/SkillsTabs';
+import LearnedTabs from '../components/LearnedTabs';
 import ProjectCard from '../components/ProjectCard';
 import { motion } from 'framer-motion';
 import { FiMail, FiLinkedin } from 'react-icons/fi';
@@ -12,24 +14,11 @@ import './Home.css';
 const Home = () => {
   const { lang, t } = useLanguage();
 
-  // Featured projects for portfolio preview
-  const featuredProjects = projects.filter(p => p.featured).slice(0, 6);
+  // Featured projects for Home page preview (2 UI/UX + 1 Graphic Design)
+  const featuredProjects = projects.filter(p => p.featuredOnHome).slice(0, 3);
 
   // Diploma images
   const diplomaImages = Array.from({ length: 10 }, (_, i) => `c2c/post_${String(i + 1).padStart(2, '0')}.png`);
-
-  // Skills for About section
-  const skills = [
-    'Branding & Identity',
-    'Social Media Design',
-    'Icon Design',
-    'Print Design',
-    'UI/UX Design',
-    'Photo Editing',
-    'Adobe Photoshop',
-    'Adobe Illustrator',
-    'Adobe InDesign'
-  ];
 
   // Contact links
   const contactLinks = [
@@ -58,27 +47,27 @@ const Home = () => {
     <div className="home-page">
       {/* Hero Section */}
       <section id="hero" className="hero">
-        <div className="container hero-content">
-          <div className="hero-visual">
-            {/* Profile Image */}
-            <div className="hero-image-container">
-              <img 
-                src="http://localhost:5000/images/anmar.png" 
-                alt="Anmar Sammour" 
-                className="hero-profile-img"
-                onError={(e) => {e.target.style.display='none'}}
-              />
-            </div>
-          </div>
+        <div className="hero-bg-decor" aria-hidden="true">
+          <div className="design-grid"></div>
+          <div className="shape shape-1"></div>
+          <div className="shape shape-2"></div>
+        </div>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
+        <div className="container hero-content hero-split">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
             className="hero-text"
           >
+            <div className="hero-eyebrow">
+              <span className="hero-status-dot" aria-hidden="true"></span>
+              <span>{t('hero.role')}</span>
+            </div>
+
             <h1 className="hero-name">{t('hero.name')}</h1>
             <p className="hero-tagline">{t('hero.tagline')}</p>
+
             <div className="hero-buttons">
               <button onClick={() => scrollToSection('portfolio-preview')} className="btn btn-primary">
                 {t('hero.myWork')}
@@ -87,6 +76,34 @@ const Home = () => {
                 {t('hero.contactMe')}
               </button>
             </div>
+
+            <div className="hero-focus-strip">
+              <span>{t('hero.badgeGraphic')}</span>
+              <span className="focus-sep" aria-hidden="true">•</span>
+              <span>{t('hero.badgeUiux')}</span>
+              <span className="focus-sep" aria-hidden="true">•</span>
+              <span>Figma</span>
+              <span className="focus-sep" aria-hidden="true">•</span>
+              <span>Branding</span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+            className="hero-visual"
+          >
+            <div className="hero-portrait-frame">
+              <div className="hero-portrait-card">
+                <img
+                  src="http://localhost:5000/images/anmar.png"
+                  alt={t('hero.name')}
+                  className="hero-profile-img"
+                  onError={(e) => { e.target.style.display = 'none'; }}
+                />
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -94,14 +111,14 @@ const Home = () => {
       {/* About Section */}
       <section id="about" className="section about-section">
         <div className="container">
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
             className="section-header-center"
           >
-            <h2>{t('about.title')}</h2>
+            <h2 className="decorated-heading">{t('about.title')}</h2>
             <p className="section-desc">{t('about.description')}</p>
           </motion.div>
 
@@ -114,11 +131,7 @@ const Home = () => {
             
             <div className="about-skills-column">
               <h3>{t('about.skillsTitle')}</h3>
-              <ul className="skills-list">
-                {skills.map((skill, index) => (
-                  <li key={index} className="skill-item">{skill}</li>
-                ))}
-              </ul>
+              <SkillsTabs />
             </div>
           </div>
         </div>
@@ -132,47 +145,43 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="section-header-center"
+            className="section-header-center diploma-header-block"
           >
+            <span className="institution-badge">{t('diploma.institution')}</span>
             <h2>{t('diploma.title')}</h2>
-            <p className="institution-name">{t('diploma.institution')}</p>
           </motion.div>
 
           <div className="diploma-grid">
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-              className="diploma-card diploma-description"
+              className="diploma-main-col"
             >
-              <p className="diploma-desc">{t('diploma.description')}</p>
-              <p className="diploma-support"><strong>{t('diploma.support')}</strong></p>
+              <div className="diploma-card diploma-description">
+                <p className="diploma-desc">{t('diploma.description')}</p>
+                <div className="diploma-support-row">
+                  <span className="diploma-support-badge">{t('diploma.support')}</span>
+                </div>
+              </div>
+
+              <div className="diploma-card diploma-learned">
+                <h3>{t('diploma.learnedTitle')}</h3>
+                <LearnedTabs />
+              </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-              className="diploma-card diploma-learned"
-            >
-              <h3>{t('diploma.learnedTitle')}</h3>
-              <ul className="check-list">
-                {t('diploma.learnedItems').map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
               className="diploma-card diploma-carousel"
             >
-              <Carousel images={diplomaImages} height="350px" />
+              <div className="diploma-carousel-frame">
+                <Carousel images={diplomaImages} height="400px" />
+              </div>
               <p className="gallery-caption">{t('diploma.carouselCaption')}</p>
             </motion.div>
           </div>
@@ -183,7 +192,7 @@ const Home = () => {
       <section id="portfolio-preview" className="section portfolio-preview-section">
         <div className="container">
           <div className="section-header">
-            <h2>{t('portfolio.title')}</h2>
+            <h2 className="decorated-heading">{t('portfolio.title')}</h2>
             <p className="section-desc">{t('portfolio.description')}</p>
           </div>
           <div className="portfolio-grid">
@@ -203,7 +212,7 @@ const Home = () => {
       <section id="contact" className="section contact-section">
         <div className="container">
           <div className="section-header-center">
-            <h2>{t('contact.title')}</h2>
+            <h2 className="decorated-heading">{t('contact.title')}</h2>
             <p>{t('contact.description')}</p>
           </div>
 

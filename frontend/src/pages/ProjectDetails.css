@@ -1,5 +1,6 @@
 .project-details-page {
-    padding-top: 6rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
 }
 
 .back-link {
@@ -108,16 +109,17 @@
 }
 
 .cover-image {
-    max-height: 600px;
-    max-height: 600px;
-    object-fit: cover;
+    object-fit: contain;
+    background-color: #fff;
+    max-height: none;
+    height: auto;
 }
 
 .cover-image.img-contain {
     object-fit: contain;
     background-color: #fff;
-    max-height: 800px;
-    /* Allow more height for contained images if needed */
+    max-height: none;
+    height: auto;
 }
 
 /* Guideline Scroll View */

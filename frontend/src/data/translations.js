@@ -9,39 +9,76 @@ const translations = {
       contact: "Contact",
     },
     hero: {
+      role: "Graphic & UI/UX Designer",
       name: "Anmar Sammour",
-      tagline: "Turning ideas into stunning visual stories that captivate and inspire.",
+      tagline: "Turning ideas into stunning visual stories and intuitive digital experiences.",
       myWork: "My Work",
       contactMe: "Contact Me",
       viewPortfolio: "View Portfolio",
+      badgeGraphic: "Graphic Design",
+      badgeUiux: "UI/UX Design",
     },
     about: {
       title: "About Me",
-      description: "In this section I introduce myself and my design journey.",
-      content: "I am Anmar Sammour, a passionate graphic designer based in Palestine. I love creating visual identities that speak to the audience. My style is clean, modern, and detail-oriented.",
+      description: "In this section I introduce myself and my journey across graphic design and UI/UX.",
+      content: "I am Anmar Sammour, a passionate Graphic & UI/UX Designer based in Palestine. I love crafting distinctive visual identities alongside intuitive, user-centered digital interfaces that connect with audiences. My style is clean, modern, and detail-oriented—combining visual creativity with thoughtful user experience.",
       skillsTitle: "Key Skills",
+      graphicSkillsTitle: "Graphic Design Skills",
+      uiuxSkillsTitle: "UI/UX Skills",
+      tabs: {
+        graphic: "Graphic Design",
+        uiux: "UI/UX",
+      },
     },
     diploma: {
-      title: "Graphic Design & Freelancing Diploma",
+      title: "Graphic Design, UI/UX & Freelancing Diploma",
       institution: "Challenge to Change",
       description: "Challenge to Change is a Swiss non-profit that catalyses positive change for marginalised women in the Arab world, especially those living in difficult conditions or affected by conflict. Supports women with life and work skills so they can change their lives and build better futures.",
       support: "Supported by Arab Fund",
       learnedTitle: "What I learned:",
+      learnedTabs: {
+        graphic: "Graphic Design",
+        uiux: "UI/UX",
+      },
+      learnedGroups: {
+        graphic: [
+          "Social media & campaign design",
+          "Visual identity & branding",
+          "Logo & icon design",
+          "Print design & multi-page layouts"
+        ],
+        uiux: [
+          "User research & user flows",
+          "Wireframing & interactive prototyping",
+          "Responsive UI design & design systems",
+          "Designing web and mobile apps using Figma"
+        ],
+      },
       learnedItems: [
-        "Social media design",
-        "Visual identity design",
-        "Logo design",
-        "Print design"
+        "Social media & campaign design",
+        "Visual identity & branding",
+        "Logo & icon design",
+        "Print design & multi-page layouts",
+        "User research & user flows",
+        "Wireframing & interactive prototyping",
+        "Responsive UI design & design systems",
+        "Designing web and mobile apps using Figma"
       ],
       carouselCaption: "I created this 10-post campaign to introduce the Diploma and Challenge to Change.",
     },
     portfolio: {
       title: "My Work",
-      description: "A selection of my recent projects.",
+      description: "A selection of my recent UI/UX and graphic design projects.",
       viewMore: "View More",
       viewProject: "View Project",
       searchPlaceholder: "Search projects...",
       noResults: "No projects found matching your criteria.",
+      uiFilterLabel: "Filter UI/UX projects:",
+      subCategories: {
+        all: "All Projects",
+        diploma: "Diploma Projects Only",
+        personal: "Personal Projects Only",
+      },
       categories: {
         all: "All",
         logos: "Logos",
@@ -51,7 +88,15 @@ const translations = {
         print: "Print",
         mockups: "Mockups",
         posters: "Posters",
-        ui: "UI Design",
+        ui: "UI/UX Design",
+      },
+      displayTypes: {
+        standard: "Standard",
+        flip: "Flip",
+        scroll: "Scroll",
+        stationery: "Stationery",
+        guideline: "Guideline",
+        showcase: "Showcase",
       }
     },
     contact: {
@@ -84,6 +129,8 @@ const translations = {
       rotateCard: "Rotate Card",
       gallery: "Project Details",
       guidelines: "Brand Guidelines",
+      openExternal: "Open Live Link",
+      projectType: "Type",
     }
   },
   ar: {
@@ -96,39 +143,76 @@ const translations = {
       contact: "تواصل معي",
     },
     hero: {
+      role: "مصممة جرافيك وUI/UX",
       name: "أنمار سمور",
-      tagline: "أحوّل الأفكار إلى قصص بصرية مذهلة تأسر وتُلهم.",
+      tagline: "أحوّل الأفكار إلى قصص بصرية مذهلة وتجارب رقمية سهلة الاستخدام.",
       myWork: "أعمالي",
       contactMe: "تواصل معي",
       viewPortfolio: "شاهد أعمالي",
+      badgeGraphic: "تصميم جرافيكي",
+      badgeUiux: "تصميم UI/UX",
     },
     about: {
       title: "من أنا",
-      description: "في هذا القسم أعرف بنفسي ورحلتي في التصميم.",
-      content: "أنا أنمار سمور، مصممة جرافيك شغوفة مقيمة في فلسطين. أحب إنشاء هويات بصرية تخاطب الجمهور. أسلوبي نظيف وعصري ويهتم بالتفاصيل.",
+      description: "في هذا القسم أعرّف بنفسي ورحلتي في التصميم الجرافيكي وتصميم UI/UX.",
+      content: "أنا أنمار سمور، مصممة جرافيك ومصممة واجهة وتجربة مستخدم (UI/UX) شغوفة مقيمة في فلسطين. أحب Creating distinctive visual identities alongside intuitive, user-centered digital interfaces that connect with audiences. My style is clean, modern, and detail-oriented—combining visual creativity with thoughtful user experience.",
       skillsTitle: "المهارات الرئيسية",
+      graphicSkillsTitle: "مهارات التصميم الجرافيكي",
+      uiuxSkillsTitle: "مهارات UI/UX",
+      tabs: {
+        graphic: "تصميم جرافيكي",
+        uiux: "UI/UX",
+      },
     },
     diploma: {
-      title: "دبلوم التصميم الجرافيكي والعمل الحر",
+      title: "دبلوم التصميم الجرافيكي، UI/UX والعمل الحر",
       institution: "تحدي للتغيير",
-      description: "تحدي للتغيير هي مؤسسة سويسرية غير ربحية تحفز التغيير الإيجابي للنساء المهمشات في العالم العربي، وخاصة اللواتي يعشن في ظروف صعبة أو متأثرات بالنزاع. تدعم النساء بمهارات الحياة والعمل حتى يتمكنَّ من تغيير حياتهن وبناء مستقبل أفضل.",
+      description: "تحدي للتغيير هي مؤسسة سويسرية غير ربحية تحفز التغيير الإيجابي للنساء المهمشات في العالم العربي، وخاصة اللواتي يعشن في ظروف صعبة أو متأثرات بالنزاع. تدعم النساء بمهارات الحياة والعمل حتى يتمكنَّ من تغيير حياتهم وبناء مستقبل أفضل.",
       support: "بدعم من الصندوق العربي",
       learnedTitle: "ما تعلمته:",
+      learnedTabs: {
+        graphic: "تصميم جرافيكي",
+        uiux: "UI/UX",
+      },
+      learnedGroups: {
+        graphic: [
+          "تصميم السوشيال ميديا والحملات الرقمية",
+          "تصميم الهوية البصرية والعلامات التجارية",
+          "تصميم الشعارات والأيقونات",
+          "تصميم المطبوعات وتخطيط الصفحات المتعددة"
+        ],
+        uiux: [
+          "بحث المستخدم ورسم تدفقات المستخدم (User Flows)",
+          "بناء الهياكل التخطيطية والنماذج الأولية (Wireframing & Prototyping)",
+          "التصميم المتجاوب وأنظمة التصميم (Design Systems)",
+          "تصميم واجهات الويب والتطبيقات باستخدام Figma"
+        ],
+      },
       learnedItems: [
-        "تصميم السوشيال ميديا",
-        "تصميم الهوية البصرية",
-        "تصميم الشعارات",
-        "تصميم المطبوعات"
+        "تصميم السوشيال ميديا والحملات الرقمية",
+        "تصميم الهوية البصرية والعلامات التجارية",
+        "تصميم الشعارات والأيقونات",
+        "تصميم المطبوعات وتخطيط الصفحات المتعددة",
+        "بحث المستخدم ورسم تدفقات المستخدم (User Flows)",
+        "بناء الهياكل التخطيطية والنماذج الأولية (Wireframing & Prototyping)",
+        "التصميم المتجاوب وأنظمة التصميم (Design Systems)",
+        "تصميم واجهات الويب والتطبيقات باستخدام Figma"
       ],
       carouselCaption: "لقد أنشأت هذه الحملة المكونة من 10 منشورات للتعريف بالدبلوم ومؤسسة تحدي للتغيير.",
     },
     portfolio: {
       title: "أعمالي",
-      description: "مجموعة مختارة من مشاريعي الحديثة.",
+      description: "مجموعة مختارة من أحدث مشاريعي في UI/UX والتصميم الجرافيكي.",
       viewMore: "عرض المزيد",
       viewProject: "عرض المشروع",
       searchPlaceholder: "ابحث عن مشاريع...",
       noResults: "لا توجد مشاريع تطابق بحثك.",
+      uiFilterLabel: "تصفية مشاريع UI/UX:",
+      subCategories: {
+        all: "كل المشاريع",
+        diploma: "مشاريع الدبلومة فقط",
+        personal: "مشاريعي الخاصة فقط",
+      },
       categories: {
         all: "الكل",
         logos: "شعارات",
@@ -138,7 +222,15 @@ const translations = {
         print: "مطبوعات",
         mockups: "موك أب",
         posters: "ملصقات",
-        ui: "واجهات مستخدم",
+        ui: "تصميم UI/UX",
+      },
+      displayTypes: {
+        standard: "قياسي",
+        flip: "قلب",
+        scroll: "تمرير",
+        stationery: "محطة",
+        guideline: "إرشادات",
+        showcase: "معرض",
       }
     },
     contact: {
@@ -171,6 +263,8 @@ const translations = {
       rotateCard: "اقلب البطاقة",
       gallery: "تفاصيل المشروع",
       guidelines: "دليل الهوية",
+      openExternal: "فتح الرابط",
+      projectType: "التصنيف",
     }
   }
 };

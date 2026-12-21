@@ -1,15 +1,16 @@
 .portfolio-page {
-    padding-top: 6rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
 }
 
 .portfolio-header {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
 }
 
 .portfolio-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+    font-size: 2.25rem;
+    margin-bottom: 0.65rem;
     color: var(--primary-color);
 }
 
@@ -18,7 +19,79 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
+}
+
+.ui-subfilter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+}
+
+.ui-subfilter-label {
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.ui-select-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 240px;
+}
+
+.ui-subfilter-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 100%;
+    padding: 0.65rem 2.5rem 0.65rem 1rem;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+}
+
+body[dir="rtl"] .ui-subfilter-select,
+html[dir="rtl"] .ui-subfilter-select {
+    padding: 0.65rem 1rem 0.65rem 2.5rem;
+}
+
+.ui-subfilter-select:focus,
+.ui-subfilter-select:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(22, 30, 84, 0.1);
+}
+
+.ui-select-arrow {
+    position: absolute;
+    right: 0.85rem;
+    pointer-events: none;
+    color: var(--accent-color);
+    font-size: 1.15rem;
+}
+
+body[dir="rtl"] .ui-select-arrow,
+html[dir="rtl"] .ui-select-arrow {
+    right: auto;
+    left: 0.85rem;
+}
+
+.no-results {
+    text-align: center;
+    color: var(--secondary-text);
+    padding: var(--spacing-xl) 0;
+    font-size: 1.1rem;
 }
 
 .category-btn {

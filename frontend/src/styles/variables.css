@@ -13,17 +13,16 @@
   --hero-bg: #000000;
   /* Black hero background */
 
-  /* Spacing - Proper margins for balanced layout */
+  /* Spacing - Balanced editorial rhythm */
   --spacing-xs: 0.5rem;
-  --spacing-sm: 1.5rem;
-  --spacing-md: 2.5rem;
-  --spacing-lg: 5rem;
-  --spacing-xl: 8rem;
+  --spacing-sm: 1.25rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 3.25rem;
+  --spacing-xl: 4.25rem;
 
-  /* Typography - Poppins (softer, friendlier) */
+  /* Typography */
   --font-en: 'Poppins', sans-serif;
-  --font-ar: 'Poppins', sans-serif;
-  /* Poppins supports Arabic */
+  --font-ar: 'Cairo', 'Poppins', sans-serif;
 
   /* Transitions */
   --transition-speed: 0.3s;
