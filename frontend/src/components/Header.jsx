@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import translations from '../data/translations';
 import { FiMenu, FiX, FiGlobe } from 'react-icons/fi';
 import './Header.css';
+
+const homeSectionIds = ['hero', 'about', 'diploma', 'portfolio-preview', 'contact'];
 
 const Header = () => {
   const { lang, toggleLanguage, t } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState('hero');
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -39,6 +41,51 @@ const Header = () => {
     }
   }, [location]);
 
+  useEffect(() => {
+    if (!isHome) return undefined;
+
+    let animationFrameId = null;
+    const updateActiveSection = () => {
+      const headerHeight = document.querySelector('.header')?.getBoundingClientRect().height || 0;
+      const activationLine = headerHeight + 48;
+      const sections = homeSectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const sectionAtLine = sections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= activationLine && bounds.bottom > activationLine;
+      });
+      const previousSection = [...sections].reverse().find(
+        (section) => section.getBoundingClientRect().top <= activationLine
+      );
+      const nextSection = sections.find(
+        (section) => section.getBoundingClientRect().top > activationLine
+      );
+
+      setActiveSectionId((sectionAtLine || previousSection || nextSection)?.id || 'hero');
+    };
+
+    const scheduleUpdate = () => {
+      if (animationFrameId !== null) return;
+      animationFrameId = window.requestAnimationFrame(() => {
+        animationFrameId = null;
+        updateActiveSection();
+      });
+    };
+
+    scheduleUpdate();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (animationFrameId !== null) window.cancelAnimationFrame(animationFrameId);
+    };
+  }, [isHome]);
+
+  const currentSectionId = isHome ? activeSectionId : null;
+
   const navLinks = [
     { name: t('nav.home'), id: 'hero' },
     { name: t('nav.about'), id: 'about' },
@@ -61,22 +108,14 @@ const Header = () => {
             {navLinks.map((link) => (
               <li key={link.id} className="nav-item">
                 <button 
-                  className="nav-link"
+                  className={`nav-link ${currentSectionId === link.id ? 'active' : ''}`}
+                  aria-current={currentSectionId === link.id ? 'location' : undefined}
                   onClick={() => scrollToSection(link.id)}
                 >
                   {link.name}
                 </button>
               </li>
             ))}
-             <li className="nav-item">
-                <NavLink 
-                  to="/all-projects" 
-                  className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {t('nav.allProjects')}
-                </NavLink>
-              </li>
           </ul>
         </nav>
 

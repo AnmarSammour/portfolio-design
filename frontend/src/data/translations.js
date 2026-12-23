@@ -20,7 +20,6 @@ const translations = {
     },
     about: {
       title: "About Me",
-      description: "In this section I introduce myself and my journey across graphic design and UI/UX.",
       content: "I am Anmar Sammour, a passionate Graphic & UI/UX Designer based in Palestine. I love crafting distinctive visual identities alongside intuitive, user-centered digital interfaces that connect with audiences. My style is clean, modern, and detail-oriented—combining visual creativity with thoughtful user experience.",
       skillsTitle: "Key Skills",
       graphicSkillsTitle: "Graphic Design Skills",
@@ -76,8 +75,8 @@ const translations = {
       uiFilterLabel: "Filter UI/UX projects:",
       subCategories: {
         all: "All Projects",
-        diploma: "Diploma Projects Only",
-        personal: "Personal Projects Only",
+        diploma: "Diploma Projects",
+        personal: "Personal Projects",
       },
       categories: {
         all: "All",
@@ -130,6 +129,7 @@ const translations = {
       gallery: "Project Details",
       guidelines: "Brand Guidelines",
       openExternal: "Open Live Link",
+      originalWebsite: "View Original Website",
       projectType: "Type",
     }
   },
@@ -154,8 +154,7 @@ const translations = {
     },
     about: {
       title: "من أنا",
-      description: "في هذا القسم أعرّف بنفسي ورحلتي في التصميم الجرافيكي وتصميم UI/UX.",
-      content: "أنا أنمار سمور، مصممة جرافيك ومصممة واجهة وتجربة مستخدم (UI/UX) شغوفة مقيمة في فلسطين. أحب Creating distinctive visual identities alongside intuitive, user-centered digital interfaces that connect with audiences. My style is clean, modern, and detail-oriented—combining visual creativity with thoughtful user experience.",
+      content: "أنا أنمار سمور، مصممة جرافيك ومصممة واجهة وتجربة مستخدم (UI/UX) شغوفة مقيمة في فلسطين. أحب ابتكار هويات بصرية مميزة وتصميم واجهات رقمية سهلة الاستخدام، تتمحور حول احتياجات المستخدم وتبني تواصلاً فعّالاً مع الجمهور. أتميز بأسلوب بسيط وعصري ودقيق، يجمع بين الإبداع البصري وتجربة مستخدم مدروسة.",
       skillsTitle: "المهارات الرئيسية",
       graphicSkillsTitle: "مهارات التصميم الجرافيكي",
       uiuxSkillsTitle: "مهارات UI/UX",
@@ -210,8 +209,8 @@ const translations = {
       uiFilterLabel: "تصفية مشاريع UI/UX:",
       subCategories: {
         all: "كل المشاريع",
-        diploma: "مشاريع الدبلومة فقط",
-        personal: "مشاريعي الخاصة فقط",
+        diploma: "مشاريع الدبلومة",
+        personal: "مشاريعي الخاصة",
       },
       categories: {
         all: "الكل",
@@ -264,6 +263,7 @@ const translations = {
       gallery: "تفاصيل المشروع",
       guidelines: "دليل الهوية",
       openExternal: "فتح الرابط",
+      originalWebsite: "زيارة الموقع الأصلي",
       projectType: "التصنيف",
     }
   }

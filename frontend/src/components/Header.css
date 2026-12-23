@@ -87,6 +87,10 @@ html[dir="rtl"] .nav-link::after {
     color: var(--accent-color);
 }
 
+.nav-link.active {
+    font-weight: 700;
+}
+
 .nav-link.active::after,
 .nav-link:hover::after {
     width: 100%;

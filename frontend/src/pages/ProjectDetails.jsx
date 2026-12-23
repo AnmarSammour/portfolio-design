@@ -3,19 +3,78 @@ import { useParams, Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { projects } from '../data/projects';
 import Carousel from '../components/Carousel';
-import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiChevronDown } from 'react-icons/fi';
 import './ProjectDetails.css';
 
 const ProjectDetails = () => {
   const { id } = useParams();
   const { lang, t } = useLanguage();
   const [activeFlip, setActiveFlip] = useState(null);
+  const [selectedDetailView, setSelectedDetailView] = useState({ projectId: null, viewId: null });
+  const [expandedDetailViews, setExpandedDetailViews] = useState({ projectId: null, viewIds: [] });
   const project = projects.find(p => p.id === id);
+
   if (!project) {
     return <div className="container" style={{padding: '4rem'}}>Project not found.</div>;
   }
 
   const getImageUrl = (img) => `http://localhost:5000/images/${img}`;
+  const defaultDetailView = project.detailViews?.find(view => view.default) || project.detailViews?.[0];
+  const activeDetailViewId = selectedDetailView.projectId === id ? selectedDetailView.viewId : null;
+  const activeDetailView = project.detailViews?.find(view => view.id === activeDetailViewId) || defaultDetailView;
+  const expandedDetailViewIds = expandedDetailViews.projectId === id ? expandedDetailViews.viewIds : [];
+  const detailViewButtons = project.detailViewButtonsBelow
+    ? project.detailViews.filter(view => !view.default)
+    : project.detailViews;
+
+  const renderScreenSections = (sections, hideScreenTitles = false) => (
+    <div className={`screen-gallery ${project.cropScreenImages ? 'screen-gallery-cropped' : ''}`}>
+      {sections
+        .filter((section) => section.screens.some((screen) => !screen.languages || screen.languages.includes(lang)))
+        .map((section) => (
+        <section
+          className={`screen-gallery-section ${section.compact ? 'screen-gallery-section-compact' : ''}`}
+          key={section.title.en}
+        >
+          {!section.hideTitle && (
+            <div className="screen-section-heading">
+              <h3>{section.title[lang]}</h3>
+            </div>
+          )}
+          <div className="screen-gallery-grid">
+            {section.screens
+              .filter((screen) => !screen.languages || screen.languages.includes(lang))
+              .map((screen) => (
+              <article className="screen-gallery-card" key={screen.title.en}>
+                <div className="screen-image-frame">
+                  <img
+                    src={getImageUrl(screen.image[lang])}
+                    alt={screen.title[lang]}
+                    className="screen-gallery-image"
+                  />
+                </div>
+                {!hideScreenTitles && <h4>{screen.title[lang]}</h4>}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+
+  const selectDetailView = (viewId) => {
+    setSelectedDetailView({ projectId: id, viewId });
+  };
+
+  const toggleDetailView = (viewId) => {
+    setExpandedDetailViews((current) => {
+      const openViews = current.projectId === id ? current.viewIds : [];
+      const viewIds = openViews.includes(viewId)
+        ? openViews.filter((openViewId) => openViewId !== viewId)
+        : [...openViews, viewId];
+      return { projectId: id, viewIds };
+    });
+  };
 
   return (
     <div className="project-details-page container page-with-footer-spacing">
@@ -60,6 +119,16 @@ const ProjectDetails = () => {
                )}
              </ul>
           </div>
+          {project.sourceLink && (
+            <a
+              href={project.sourceLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-source-link"
+            >
+              {t('projectDetails.originalWebsite')}
+            </a>
+          )}
           {project.link && /^https?:\/\//i.test(project.link) && (
             <div style={{ marginTop: '1.5rem' }}>
               <a
@@ -76,6 +145,56 @@ const ProjectDetails = () => {
         </div>
 
         <div className="project-visuals">
+          {project.detailViews ? (
+            project.detailViewButtonsBelow ? (
+              <div className="project-detail-options">
+                {defaultDetailView && renderScreenSections(defaultDetailView.screenSections, true)}
+                {detailViewButtons.map((view) => {
+                  const isExpanded = expandedDetailViewIds.includes(view.id);
+                  const panelId = `project-view-${id}-${view.id}`;
+
+                  return (
+                    <section className="project-detail-option" key={view.id}>
+                      <button
+                        type="button"
+                        className={`project-detail-option-toggle ${isExpanded ? 'active' : ''}`}
+                        aria-expanded={isExpanded}
+                        aria-controls={panelId}
+                        onClick={() => toggleDetailView(view.id)}
+                      >
+                        <span>{view.title[lang]}</span>
+                        <FiChevronDown className={isExpanded ? 'expanded' : ''} aria-hidden="true" />
+                      </button>
+                      <div className="project-detail-option-content" id={panelId} hidden={!isExpanded}>
+                        {isExpanded && renderScreenSections(view.screenSections)}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="project-detail-views">
+                <div className="project-detail-view-tabs" role="tablist" aria-label={project.title[lang]}>
+                  {detailViewButtons.map((view) => (
+                    <button
+                      key={view.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeDetailView?.id === view.id}
+                      className={`project-detail-view-tab ${activeDetailView?.id === view.id ? 'active' : ''}`}
+                      onClick={() => selectDetailView(view.id)}
+                    >
+                      {view.title[lang]}
+                    </button>
+                  ))}
+                </div>
+                {activeDetailView && renderScreenSections(activeDetailView.screenSections)}
+              </div>
+            )
+          ) : project.screenSections ? (
+            renderScreenSections(project.screenSections)
+          ) : (
+            <>
           {/* Cover Image - Always First */}
            <div className="visual-section cover-section">
               <img 
@@ -169,6 +288,8 @@ const ProjectDetails = () => {
                   ))}
                 </div>
              </div>
+          )}
+            </>
           )}
         </div>
       </div>

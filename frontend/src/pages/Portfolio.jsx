@@ -109,7 +109,7 @@ const Portfolio = () => {
           <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
             <button className="close-lightbox" onClick={() => setLightboxProject(null)}>&times;</button>
             <img
-              src={`http://localhost:5000/images/${lightboxProject.image || lightboxProject.images[0]}`}
+              src={`http://localhost:5000/images/${lightboxProject.coverImages?.[lang] || lightboxProject.image || lightboxProject.images[0]}`}
               alt={lightboxProject.title[lang]}
               className="lightbox-image"
             />

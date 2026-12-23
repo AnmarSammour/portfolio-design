@@ -14,8 +14,11 @@ import './Home.css';
 const Home = () => {
   const { lang, t } = useLanguage();
 
-  // Featured projects for Home page preview (2 UI/UX + 1 Graphic Design)
-  const featuredProjects = projects.filter(p => p.featuredOnHome).slice(0, 3);
+  // Featured projects for Home page preview (2 Graphic Design + 1 UI/UX)
+  const featuredProjects = projects
+    .filter(p => p.featuredOnHome)
+    .sort((a, b) => Number(b.id === 'terraforge-branding') - Number(a.id === 'terraforge-branding'))
+    .slice(0, 3);
 
   // Diploma images
   const diplomaImages = Array.from({ length: 10 }, (_, i) => `c2c/post_${String(i + 1).padStart(2, '0')}.png`);
@@ -119,7 +122,6 @@ const Home = () => {
             className="section-header-center"
           >
             <h2 className="decorated-heading">{t('about.title')}</h2>
-            <p className="section-desc">{t('about.description')}</p>
           </motion.div>
 
           <div className="about-content">
@@ -147,7 +149,6 @@ const Home = () => {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="section-header-center diploma-header-block"
           >
-            <span className="institution-badge">{t('diploma.institution')}</span>
             <h2>{t('diploma.title')}</h2>
           </motion.div>
 

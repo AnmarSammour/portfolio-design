@@ -16,7 +16,6 @@ const About = () => {
         className="about-header"
       >
         <h1>{t('about.title')}</h1>
-        <p className="section-desc">{t('about.description')}</p>
       </motion.div>
 
       <div className="about-content">

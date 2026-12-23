@@ -21,8 +21,8 @@
   --spacing-xl: 4.25rem;
 
   /* Typography */
-  --font-en: 'Poppins', sans-serif;
-  --font-ar: 'Cairo', 'Poppins', sans-serif;
+  --font-en: 'Inter', sans-serif;
+  --font-ar: 'Noto Sans Arabic', 'Inter', sans-serif;
 
   /* Transitions */
   --transition-speed: 0.3s;

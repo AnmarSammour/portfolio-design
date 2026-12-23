@@ -7,7 +7,7 @@ import './ProjectCard.css';
 const ProjectCard = ({ project, onOpenLightbox }) => {
   const { lang, t } = useLanguage();
   const coverImage = project.image || project.images?.[0] || '';
-  const imageUrl = `http://localhost:5000/images/${coverImage}`;
+  const imageUrl = `http://localhost:5000/images/${project.coverImages?.[lang] || coverImage}`;
   const allImages = project.images || [];
   const secondImageUrl = allImages[1] ? `http://localhost:5000/images/${allImages[1]}` : null;
   const thirdImageUrl = allImages[2] ? `http://localhost:5000/images/${allImages[2]}` : null;
